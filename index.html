@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- meta data el asasya bta3t el site -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Hady Hesham — AI & Remote Sensing Developer. Aerospace engineering student working on satellite imagery, deep learning, and embedded systems." />
+    <meta name="author" content="Hady Hesham" />
+
+    <!-- el title elly hayban fel tab -->
+    <title>Hady Hesham · AI & Remote Sensing Developer</title>
+
+    <!-- el font elly bnst3mlo: Space Grotesk + JetBrains Mono 3shan el feel el tech -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+    <!-- el stylesheet el asasy -->
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+    <!-- ============================================== -->
+    <!-- NAVBAR — fixed fo2 wa byt7arak ma3 el scroll  -->
+    <!-- ============================================== -->
+    <nav class="nav" id="nav">
+        <div class="nav__inner">
+            <a href="#hero" class="nav__brand">
+                <span class="nav__brand-mark">HH</span>
+                <span class="nav__brand-text">Hady Hesham</span>
+            </a>
+            <ul class="nav__links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+
+    <!-- ============================================== -->
+    <!-- HERO — el satellite el bytlef wa el negoom    -->
+    <!-- ============================================== -->
+    <header class="hero" id="hero">
+
+        <!-- el khalfeya el animated: starfield + earth + satellite orbit -->
+        <div class="hero__sky" aria-hidden="true">
+            <!-- el negoom betetrasm men script.js -->
+            <canvas id="starfield"></canvas>
+
+            <!-- el ard fel nos m3 el orbit elly howa el satellite mashy 3leeh -->
+            <svg class="hero__orbit" viewBox="0 0 800 800" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <radialGradient id="earthGrad" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#1e3a8a" />
+                        <stop offset="60%" stop-color="#0b1f4a" />
+                        <stop offset="100%" stop-color="#050b1f" />
+                    </radialGradient>
+                    <radialGradient id="earthGlow" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="rgba(59,130,246,0.35)" />
+                        <stop offset="100%" stop-color="rgba(59,130,246,0)" />
+                    </radialGradient>
+                </defs>
+
+                <!-- el glow elly 7awalen el ard -->
+                <circle cx="400" cy="400" r="220" fill="url(#earthGlow)" />
+
+                <!-- el ard nafsaha -->
+                <circle cx="400" cy="400" r="140" fill="url(#earthGrad)" stroke="#3b82f6" stroke-width="1" stroke-opacity="0.4" />
+
+                <!-- khotot el latitude/longitude lel feel el technical -->
+                <ellipse cx="400" cy="400" rx="140" ry="40" fill="none" stroke="#3b82f6" stroke-width="0.6" stroke-opacity="0.35" />
+                <ellipse cx="400" cy="400" rx="140" ry="80" fill="none" stroke="#3b82f6" stroke-width="0.6" stroke-opacity="0.25" />
+                <ellipse cx="400" cy="400" rx="40" ry="140" fill="none" stroke="#3b82f6" stroke-width="0.6" stroke-opacity="0.35" />
+                <ellipse cx="400" cy="400" rx="80" ry="140" fill="none" stroke="#3b82f6" stroke-width="0.6" stroke-opacity="0.25" />
+
+                <!-- el orbit (path el satellite ely byemshy 3leeh) -->
+                <ellipse cx="400" cy="400" rx="290" ry="290" fill="none" stroke="#3b82f6" stroke-width="0.8" stroke-opacity="0.3" stroke-dasharray="3 6" />
+
+                <!-- el satellite — byelef 3al orbit, el animation gowa el CSS -->
+                <g class="hero__satellite">
+                    <g transform="translate(690 400)">
+                        <!-- gesm el satellite -->
+                        <rect x="-6" y="-6" width="12" height="12" fill="#e2e8f0" stroke="#3b82f6" stroke-width="1" />
+                        <!-- el alwa7 el shamseya 3al el ganbeen -->
+                        <rect x="-22" y="-3" width="14" height="6" fill="#1d4ed8" stroke="#60a5fa" stroke-width="0.5" />
+                        <rect x="8" y="-3" width="14" height="6" fill="#1d4ed8" stroke="#60a5fa" stroke-width="0.5" />
+                        <!-- ishart raseel small -->
+                        <circle cx="0" cy="-10" r="1.5" fill="#60a5fa">
+                            <animate attributeName="opacity" values="1;0.2;1" dur="1.4s" repeatCount="indefinite" />
+                        </circle>
+                    </g>
+                </g>
+            </svg>
+        </div>
+
+        <!-- el content el asasy fel hero -->
+        <div class="hero__content">
+            <p class="hero__eyebrow">
+                <span class="hero__dot"></span> Available · Summer 2026 Graduate
+            </p>
+            <h1 class="hero__title">
+                Hady Hesham
+            </h1>
+            <p class="hero__role">AI &amp; Remote Sensing Developer</p>
+            <p class="hero__tag">
+                Aerospace engineering student building intelligent systems that look at the Earth — from satellite imagery and crop monitoring to autonomous robotics and AI pipelines.
+            </p>
+            <div class="hero__cta">
+                <a href="#projects" class="btn btn--primary">View projects</a>
+                <a href="#contact" class="btn btn--ghost">Get in touch</a>
+            </div>
+        </div>
+
+        <!-- arrow sa3'eer asfal lel scroll -->
+        <a href="#about" class="hero__scroll" aria-label="Scroll to About section">
+            <span></span>
+        </a>
+    </header>
+
+
+    <!-- ============================================== -->
+    <!-- ABOUT — neb2a a3aref nafsy hena                -->
+    <!-- ============================================== -->
+    <section class="section" id="about">
+        <div class="section__inner">
+            <p class="section__label">01 · About</p>
+            <h2 class="section__title">Earth-observing engineer in the making</h2>
+            <div class="about">
+                <div class="about__text">
+                    <p>
+                        I'm an aerospace engineering student graduating in <strong>Summer 2026</strong>, currently focused on the intersection of <strong>artificial intelligence</strong> and <strong>remote sensing</strong>. My work spans satellite imagery analysis, deep learning for agriculture, and the embedded systems that make data collection in the field possible.
+                    </p>
+                    <p>
+                        I build end-to-end: from wiring an 18-servo hexapod robot, to training models on Sentinel-2 multispectral imagery, to shipping AI-driven media pipelines on the cloud. I care about systems that work in the real world — not just the notebook.
+                    </p>
+                    <p>
+                        I'm applying for the <strong>AI &amp; Remote Sensing Fellowship</strong> to take this further: combining engineering, geospatial data, and machine learning to solve problems that matter on the ground.
+                    </p>
+                </div>
+                <aside class="about__stats">
+                    <div class="stat">
+                        <span class="stat__num">5+</span>
+                        <span class="stat__label">Active projects</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat__num">2026</span>
+                        <span class="stat__label">Graduation year</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat__num">AI · RS</span>
+                        <span class="stat__label">Primary focus</span>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ============================================== -->
+    <!-- PROJECTS — 5 cards b nafs el shakl            -->
+    <!-- ============================================== -->
+    <section class="section section--alt" id="projects">
+        <div class="section__inner">
+            <p class="section__label">02 · Projects</p>
+            <h2 class="section__title">Selected work</h2>
+
+            <div class="projects">
+
+                <!-- Project 1 — YouTube Shorts pipeline -->
+                <article class="card">
+                    <div class="card__head">
+                        <span class="card__index">01</span>
+                        <h3 class="card__title">AI YouTube Shorts Automation Pipeline</h3>
+                    </div>
+                    <p class="card__desc">
+                        Fully automated system that detects daily trending topics, generates scripts using AI, produces voiceover, assembles the video, and uploads to YouTube twice daily — running on a cloud server with zero manual intervention.
+                    </p>
+                    <ul class="badges">
+                        <li>Python</li>
+                        <li>Claude API</li>
+                        <li>FFmpeg</li>
+                        <li>YouTube Data API</li>
+                        <li>Google Trends</li>
+                    </ul>
+                </article>
+
+                <!-- Project 2 — Epithelial tissue 3D -->
+                <article class="card">
+                    <div class="card__head">
+                        <span class="card__index">02</span>
+                        <h3 class="card__title">Epithelial Tissue 3D Models for Printing</h3>
+                    </div>
+                    <p class="card__desc">
+                        Procedurally generated biological tissue models using Blender's Python API (bpy), designed for academic 3D printing and medical visualization. Generates anatomically informed geometry parametrically.
+                    </p>
+                    <ul class="badges">
+                        <li>Blender</li>
+                        <li>Python (bpy)</li>
+                        <li>3D Printing</li>
+                    </ul>
+                </article>
+
+                <!-- Project 3 — Hexapod robot -->
+                <article class="card">
+                    <div class="card__head">
+                        <span class="card__index">03</span>
+                        <h3 class="card__title">Hexapod Robot Wiring &amp; Control System</h3>
+                    </div>
+                    <p class="card__desc">
+                        Designed and wired the full control architecture for an 18-servo hexapod robot — including the power management, PCA9685 servo driver pipeline, and ROS integration between the Jetson Orin Nano and ESP32 microcontroller.
+                    </p>
+                    <ul class="badges">
+                        <li>Jetson Orin Nano</li>
+                        <li>ESP32</li>
+                        <li>PCA9685</li>
+                        <li>ROS</li>
+                        <li>Python</li>
+                    </ul>
+                </article>
+
+                <!-- Project 4 — Aircraft pitch PID -->
+                <article class="card">
+                    <div class="card__head">
+                        <span class="card__index">04</span>
+                        <h3 class="card__title">Aircraft Pitch PID Control System</h3>
+                    </div>
+                    <p class="card__desc">
+                        Designed and tuned PID controllers for aircraft pitch stabilization as part of SNS545. Analyzed servo dynamics with tachometer feedback and validated stability margins in MATLAB's Control Systems Toolbox.
+                    </p>
+                    <ul class="badges">
+                        <li>MATLAB</li>
+                        <li>Control Systems Toolbox</li>
+                        <li>SNS545</li>
+                    </ul>
+                </article>
+
+                <!-- Project 5 — Crop disease (concept) -->
+                <article class="card card--featured">
+                    <div class="card__head">
+                        <span class="card__index">05</span>
+                        <h3 class="card__title">Crop Disease Early Warning System</h3>
+                        <span class="card__tag">Concept</span>
+                    </div>
+                    <p class="card__desc">
+                        AI + multispectral satellite imagery pipeline to detect crop stress, disease, and pest damage at field scale — <em>before</em> visible symptoms appear. Uses Sentinel-2 bands with PyTorch-trained models, with QGIS for spatial analysis.
+                    </p>
+                    <ul class="badges">
+                        <li>PyTorch</li>
+                        <li>OpenCV</li>
+                        <li>QGIS</li>
+                        <li>Sentinel-2</li>
+                    </ul>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ============================================== -->
+    <!-- SKILLS — el adwat elly bashtag'al beeha        -->
+    <!-- ============================================== -->
+    <section class="section" id="skills">
+        <div class="section__inner">
+            <p class="section__label">03 · Skills</p>
+            <h2 class="section__title">Tools &amp; technologies</h2>
+
+            <div class="skills">
+                <!-- kol skill m3aha icon SVG sa3'ayar -->
+                <div class="skill"><span class="skill__icon">⚡</span><span>PyTorch</span></div>
+                <div class="skill"><span class="skill__icon">◉</span><span>OpenCV</span></div>
+                <div class="skill"><span class="skill__icon">▲</span><span>QGIS</span></div>
+                <div class="skill"><span class="skill__icon">◆</span><span>ArcGIS</span></div>
+                <div class="skill"><span class="skill__icon">∎</span><span>Python</span></div>
+                <div class="skill"><span class="skill__icon">∑</span><span>MATLAB</span></div>
+                <div class="skill"><span class="skill__icon">◈</span><span>Blender</span></div>
+                <div class="skill"><span class="skill__icon">▶</span><span>FFmpeg</span></div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ============================================== -->
+    <!-- CONTACT — el part el akheer                    -->
+    <!-- ============================================== -->
+    <section class="section section--alt" id="contact">
+        <div class="section__inner contact">
+            <p class="section__label">04 · Contact</p>
+            <h2 class="section__title">Let's talk</h2>
+            <p class="contact__lead">
+                Open to fellowships, research collaborations, and freelance embedded / AI work. Best way to reach me is email.
+            </p>
+
+            <div class="contact__actions">
+                <a href="mailto:hadyheasham115@gmail.com" class="btn btn--primary">
+                    hadyheasham115@gmail.com
+                </a>
+                <a href="https://github.com/HadyMekawi" target="_blank" rel="noopener" class="btn btn--ghost">
+                    GitHub · @HadyMekawi
+                </a>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ============================================== -->
+    <!-- FOOTER                                         -->
+    <!-- ============================================== -->
+    <footer class="footer">
+        <div class="footer__inner">
+            <span>© <span id="year"></span> Hady Hesham · Built with HTML, CSS, JS</span>
+            <span class="footer__signal">
+                <span class="footer__dot"></span> Signal acquired
+            </span>
+        </div>
+    </footer>
+
+
+    <!-- el script el asasy -->
+    <script src="script.js"></script>
+</body>
+</html>
